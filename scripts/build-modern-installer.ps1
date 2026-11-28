@@ -7,11 +7,11 @@ param(
 $ErrorActionPreference='Stop'
 $repository=Split-Path -Parent $PSScriptRoot
 $sourceDirectory=Join-Path $repository 'installer/modern'
-$recipe=Get-Content -Raw -LiteralPath (Join-Path $sourceDirectory 'build-inputs.json')|ConvertFrom-Json
+$recipe=Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $sourceDirectory 'build-inputs.json')|ConvertFrom-Json
 $configPath=Join-Path $sourceDirectory 'game.json'
 $manifestPath=Join-Path $sourceDirectory 'patched-files.tsv'
 $sourcePath=Join-Path $sourceDirectory 'ModernInstaller.cs'
-$config=Get-Content -Raw -LiteralPath $configPath|ConvertFrom-Json
+$config=Get-Content -Raw -Encoding UTF8 -LiteralPath $configPath|ConvertFrom-Json
 $CorePath=(Resolve-Path -LiteralPath $CorePath).Path
 $IconPath=(Resolve-Path -LiteralPath $IconPath).Path
 $CapsulePath=(Resolve-Path -LiteralPath $CapsulePath).Path
@@ -20,7 +20,7 @@ foreach($pair in @(@($CorePath,$recipe.coreSha256),@($IconPath,$recipe.iconSha25
  if((HashFile $pair[0]) -ne $pair[1]){throw ('Build input SHA256 mismatch: '+[IO.Path]::GetFileName($pair[0]))}
 }
 if($config.coreHash -ne $recipe.coreSha256){throw 'game.json does not identify the expected patch engine'}
-$entries=@{};foreach($line in Get-Content -LiteralPath $manifestPath){if(!$line){continue};$v=$line.Split("`t");if($v.Count -ne 2 -or $v[0] -match '(^|[/\\])\.\.?([/\\]|$)|:' -or $v[0].StartsWith('/') -or $v[0].StartsWith('\') -or $v[1] -notmatch '^[a-f0-9]{64}$' -or $entries.ContainsKey($v[0])){throw 'Invalid output manifest'};$entries[$v[0]]=$v[1]}
+$entries=@{};foreach($line in Get-Content -Encoding UTF8 -LiteralPath $manifestPath){if(!$line){continue};$v=$line.Split("`t");if($v.Count -ne 2 -or $v[0] -match '(^|[/\\])\.\.?([/\\]|$)|:' -or $v[0].StartsWith('/') -or $v[0].StartsWith('\') -or $v[1] -notmatch '^[a-f0-9]{64}$' -or $entries.ContainsKey($v[0])){throw 'Invalid output manifest'};$entries[$v[0]]=$v[1]}
 if($entries.Count -ne $recipe.outputCount){throw 'Unexpected output manifest count'}
 if(!$OutputDirectory){$OutputDirectory=Join-Path $repository 'build/modern'}
 $OutputDirectory=[IO.Path]::GetFullPath($OutputDirectory)
