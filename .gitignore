@@ -11,3 +11,7 @@ src/**/obj/
 src/KR.LanguageFontPoc/lib/
 dist/
 tools/_packages/
+
+# Rebuild output and private binary inputs
+/build/modern/
+/installer/modern/assets/
