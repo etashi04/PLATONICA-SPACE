@@ -1,6 +1,0 @@
-package/BepInEx/plugins/KR.LanguageFontPoc/data/*.txt text eol=lf
-package/BepInEx/plugins/KR.LanguageFontPoc/data/*.tsv text eol=lf
-
-# Preserve the published embedded resource bytes across Windows checkouts.
-installer/modern/* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
-scripts/build-modern-installer.ps1 text eol=lf
